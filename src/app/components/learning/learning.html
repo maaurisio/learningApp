@@ -1,0 +1,14 @@
+<h1>Learning App</h1>
+
+
+<div>
+    <h2>Courses:</h2>
+    @for (course of learning.courses; track course.id) {
+    <h3>{{ course.name }}</h3>
+    <ul>
+        @for (student of course.students; track student.id) {
+        <li>{{ student.name }} {{ student.surname }} (ID: {{ student.identifier }})</li>
+        }
+    </ul>
+    }
+</div>
