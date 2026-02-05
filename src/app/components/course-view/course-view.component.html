@@ -1,0 +1,19 @@
+<div class="card shadow-sm mb-4">
+    <!-- COURSE HEADER -->
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">{{ course.name }}</h5>
+    </div>
+
+    <!-- COURSE BODY -->
+    <div class="card-body">
+        <h6 class="text-secondary mb-3">Students</h6>
+
+        <ul class="list-group">
+            @for (student of course.students; track student.id) {
+            <li class="list-group-item">
+                <app-student-view [student]="student"></app-student-view>
+            </li>
+            }
+        </ul>
+    </div>
+</div>

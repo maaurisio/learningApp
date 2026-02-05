@@ -5,23 +5,11 @@
 
     <div class="row">
         @for (course of learning.courses; track course.id) {
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title">{{ course.name }}</h5>
+        <div class="col-12 mb-4">
+            <div class="card shadow-sm">
 
-                    <ul class="list-group list-group-flush">
-                        @for (student of course.students; track student.id) {
-                        <li class="list-group-item">
-                            <strong>{{ student.name }} {{ student.surname }}</strong>
-                            <br />
-                            <small class="text-muted">
-                                ID: {{ student.identifier }}
-                            </small>
-                        </li>
-                        }
-                    </ul>
-                </div>
+                <!-- COURSE BODY -->
+                <app-course-view [course]="course"></app-course-view>
             </div>
         </div>
         }
