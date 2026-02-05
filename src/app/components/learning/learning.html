@@ -1,14 +1,29 @@
-<h1>Learning App</h1>
+<h1 class="text-center my-4">Learning App</h1>
 
+<div class="container">
+    <h2 class="mb-4">Courses</h2>
 
-<div>
-    <h2>Courses:</h2>
-    @for (course of learning.courses; track course.id) {
-    <h3>{{ course.name }}</h3>
-    <ul>
-        @for (student of course.students; track student.id) {
-        <li>{{ student.name }} {{ student.surname }} (ID: {{ student.identifier }})</li>
+    <div class="row">
+        @for (course of learning.courses; track course.id) {
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ course.name }}</h5>
+
+                    <ul class="list-group list-group-flush">
+                        @for (student of course.students; track student.id) {
+                        <li class="list-group-item">
+                            <strong>{{ student.name }} {{ student.surname }}</strong>
+                            <br />
+                            <small class="text-muted">
+                                ID: {{ student.identifier }}
+                            </small>
+                        </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
         }
-    </ul>
-    }
+    </div>
 </div>
